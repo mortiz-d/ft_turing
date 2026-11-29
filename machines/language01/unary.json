@@ -1,0 +1,38 @@
+{
+    "name" : "palindrome",
+    "alphabet": [ "1", "0" ,".", "X", "Y" , "y" , "n"],
+    "blank" : ".",
+    "states" : [ "initcheck", "check", "return","fail", "HALT" ],
+    "initial" : "initcheck",
+    "finals" : [ "HALT" ],
+    "transitions" : {
+    "initcheck": [
+        { "read" : ".", "to_state": "HALT", "write": "y", "action": "RIGHT"},
+        { "read" : "1", "to_state": "fail", "write": "1", "action": "RIGHT"},
+        { "read" : "0", "to_state": "check", "write": "X", "action": "RIGHT"},
+        { "read" : "X", "to_state": "initcheck" , "write": "X", "action": "RIGHT" },
+        { "read" : "Y", "to_state": "initcheck" , "write": "Y", "action": "RIGHT" }
+    ],
+    "check": [
+        { "read" : ".", "to_state": "fail", "write": ".", "action": "LEFT"},
+        { "read" : "1", "to_state": "return", "write": "Y", "action": "LEFT"},
+        { "read" : "0", "to_state": "check", "write": "0", "action": "RIGHT"},
+        { "read" : "X", "to_state": "HALT" , "write": "X", "action": "RIGHT" },
+        { "read" : "Y", "to_state": "check" , "write": "Y", "action": "RIGHT" }
+    ],
+    "return": [
+        { "read" : ".", "to_state": "HALT", "write": ".", "action": "RIGHT"},
+        { "read" : "1", "to_state": "HALT", "write": "Y", "action": "LEFT"},
+        { "read" : "0", "to_state": "return", "write": "0", "action": "LEFT"},
+        { "read" : "X", "to_state": "initcheck" , "write": "X", "action": "RIGHT" },
+        { "read" : "Y", "to_state": "return" , "write": "Y", "action": "LEFT" }
+    ],
+    "fail": [
+        { "read" : ".", "to_state": "HALT", "write": "n", "action": "RIGHT"},
+        { "read" : "1", "to_state": "fail", "write": "1", "action": "RIGHT"},
+        { "read" : "0", "to_state": "fail", "write": "0", "action": "RIGHT"},
+        { "read" : "X", "to_state": "fail" , "write": "X", "action": "RIGHT" },
+        { "read" : "Y", "to_state": "fail" , "write": "Y", "action": "RIGHT" }
+    ]
+    }
+}
