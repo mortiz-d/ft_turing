@@ -7,3 +7,9 @@ Prototipo de transiciones
 
 
 <q0>%q1,0,0,R#q1,0,q,0,L#w,1,H,1,R|X101........
+
+
+<q0>%q0,0,0,R#q0,1,q,0,L|X101........
+
+
+python3 main.py ./machines/utm/unary.json "<q0>%q0,1¬0,R#q0,0¬1,0,L|X001........"

@@ -204,9 +204,12 @@ def main(argv=None):
         result = new_action(operation ,result)
 
         if not result.valid:
+            #print("STOP: operation-> "+ operation )
             break
         result = check_tape_boundraries(result, data.blank)
         show_step(result,operation)
+    
+    print("TAPE STOPPED")
 
     return 0
 

@@ -17,7 +17,7 @@ q -> Q
 | #DESCRIPCION | Reglas de transición Inmutable |
 
 %SELECCIONADO,lectura,lectura_tape,Escribir_tape,movimiento
-#ESTADO,lectura_tape,Escribir_tape,movimiento
+#ESTADO,lectura_tape¬Escribir_tape,movimiento
 
 
 
