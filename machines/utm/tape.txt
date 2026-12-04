@@ -5,4 +5,12 @@ Prototipo de transiciones
 <q00>%q00,0¬1?q00¿R#q00,1¬0?q00¿R|X001100........
 
 
-python3 main.py ./machines/utm/unary.json "<q00>%q00,0¬1?q00¿R#q00,1¬0?q00¿R|X001100........"
+
+python3 main.py ./machines/utm/unary.json "<q00>%q00,0¬y?q00¿R|X001100........"
+
+python3 main.py ./machines/utm/unary.json "<q00>%q00,0¬y?q00¿R|X001100........"
+
+python3 main.py ./machines/utm/unary.json "<q00>%q00,0¬y?q01¿R#q01,0¬y?q00¿R|X000000........"
+
+//ADDITION
+<q00>%q00,.¬.?q11¿R#q00,1¬1?q00¿R#q00,n¬1?q01¿R#q00,y¬.?q11¿R#q01,.¬.?q11¿R#q01,1¬1?q01¿R#q01,n¬n?q11¿R#q01,y¬.?q10¿L#q10,1¬.?q11¿R|X111n11y........

@@ -23,7 +23,7 @@
             {"read": "0", "to_state": "GOTO_SELECTED_TRANSITION_0", "write": "=", "action": "RIGHT"},
             {"read": "=", "to_state": "INIT_ACTION", "write": "=", "action": "RIGHT"},
             {"read": "1", "to_state": "GOTO_SELECTED_TRANSITION_1", "write": "!", "action": "RIGHT"},
-            {"read": "!", "to_state": "INIT_ACTION", "write": "=", "action": "RIGHT"},
+            {"read": "!", "to_state": "INIT_ACTION", "write": "!", "action": "RIGHT"},
             {"read": ">", "to_state": "GOTO_END_TRANSITION", "write": ">", "action": "RIGHT"}
         ],
         "GOTO_SELECTED_TRANSITION_Q": [
@@ -38,7 +38,12 @@
             {"read": "?", "to_state": "GOTO_SELECTED_TRANSITION_Q", "write": "?", "action": "RIGHT"},
             {"read": "¿", "to_state": "GOTO_SELECTED_TRANSITION_Q", "write": "¿", "action": "RIGHT"},
             {"read": "R", "to_state": "GOTO_SELECTED_TRANSITION_Q", "write": "R", "action": "RIGHT"},
-            {"read": "L", "to_state": "GOTO_SELECTED_TRANSITION_Q", "write": "L", "action": "RIGHT"}
+            {"read": "L", "to_state": "GOTO_SELECTED_TRANSITION_Q", "write": "L", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_SELECTED_TRANSITION_Q", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_SELECTED_TRANSITION_Q", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_SELECTED_TRANSITION_Q", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_SELECTED_TRANSITION_Q", "write": "x", "action": "RIGHT"}
+
         ],
         "GOTO_SELECTED_TRANSITION_0": [
             {"read": "q", "to_state": "GOTO_SELECTED_TRANSITION_0", "write": "q", "action": "RIGHT"},
@@ -52,7 +57,13 @@
             {"read": "¿", "to_state": "GOTO_SELECTED_TRANSITION_0", "write": "¿", "action": "RIGHT"},
             {"read": "¬", "to_state": "GOTO_SELECTED_TRANSITION_0", "write": "¬", "action": "RIGHT"},
             {"read": "R", "to_state": "GOTO_SELECTED_TRANSITION_0", "write": "R", "action": "RIGHT"},
-            {"read": "L", "to_state": "GOTO_SELECTED_TRANSITION_0", "write": "L", "action": "RIGHT"}
+            {"read": "L", "to_state": "GOTO_SELECTED_TRANSITION_0", "write": "L", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_SELECTED_TRANSITION_0", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_SELECTED_TRANSITION_0", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_SELECTED_TRANSITION_0", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_SELECTED_TRANSITION_0", "write": "x", "action": "RIGHT"}
+            
+            
         ],
         "GOTO_SELECTED_TRANSITION_1": [
             {"read": "q", "to_state": "GOTO_SELECTED_TRANSITION_1", "write": "q", "action": "RIGHT"},
@@ -66,7 +77,11 @@
             {"read": "¿", "to_state": "GOTO_SELECTED_TRANSITION_1", "write": "¿", "action": "RIGHT"},
             {"read": "¬", "to_state": "GOTO_SELECTED_TRANSITION_1", "write": "¬", "action": "RIGHT"},
             {"read": "R", "to_state": "GOTO_SELECTED_TRANSITION_1", "write": "R", "action": "RIGHT"},
-            {"read": "L", "to_state": "GOTO_SELECTED_TRANSITION_1", "write": "L", "action": "RIGHT"}
+            {"read": "L", "to_state": "GOTO_SELECTED_TRANSITION_1", "write": "L", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_SELECTED_TRANSITION_1", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_SELECTED_TRANSITION_1", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_SELECTED_TRANSITION_1", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_SELECTED_TRANSITION_1", "write": "x", "action": "RIGHT"}
         ],
         "GOTO_END_TRANSITION": [
             {"read": "q", "to_state": "GOTO_END_TRANSITION", "write": "q", "action": "RIGHT"},
@@ -80,7 +95,12 @@
             {"read": "L", "to_state": "GOTO_END_TRANSITION", "write": "L", "action": "RIGHT"},
             {"read": "?", "to_state": "GOTO_END_TRANSITION", "write": "?", "action": "RIGHT"},
             {"read": "¿", "to_state": "GOTO_END_TRANSITION", "write": "¿", "action": "RIGHT"},
-            {"read": ",", "to_state": "GOTO_END_TRANSITION", "write": ",", "action": "RIGHT"}
+            {"read": ",", "to_state": "GOTO_END_TRANSITION", "write": ",", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_END_TRANSITION", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_END_TRANSITION", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_END_TRANSITION", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_END_TRANSITION", "write": "x", "action": "RIGHT"}
+            
         ],
         "CHECK_END_TRANSITION": [
             {"read": "%", "to_state": "CHECK_END_TRANSITION", "write": "%", "action": "RIGHT"},
@@ -105,6 +125,10 @@
             {"read": "?", "to_state": "BAD_STATE_MARK_NEXT", "write": "?", "action": "RIGHT"},
             {"read": "R", "to_state": "BAD_STATE_MARK_NEXT", "write": "R", "action": "RIGHT"},
             {"read": "L", "to_state": "BAD_STATE_MARK_NEXT", "write": "L", "action": "RIGHT"},
+            {"read": ".", "to_state": "BAD_STATE_MARK_NEXT", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "BAD_STATE_MARK_NEXT", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "BAD_STATE_MARK_NEXT", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "BAD_STATE_MARK_NEXT", "write": "x", "action": "RIGHT"},
             {"read": "#", "to_state": "BAD_STATE_UNMARK_PREV", "write": "%", "action": "LEFT"},
             {"read": "|", "to_state": "NO_MORE_STATES", "write": "|", "action": "LEFT"}
         ],
@@ -122,6 +146,10 @@
             {"read": "?", "to_state": "BAD_STATE_UNMARK_PREV", "write": "?", "action": "LEFT"},
             {"read": "¿", "to_state": "BAD_STATE_UNMARK_PREV", "write": "¿", "action": "LEFT"},
             {"read": "¬", "to_state": "BAD_STATE_UNMARK_PREV", "write": "¬", "action": "LEFT"},
+            {"read": ".", "to_state": "BAD_STATE_UNMARK_PREV", "write": ".", "action": "LEFT"},
+            {"read": "y", "to_state": "BAD_STATE_UNMARK_PREV", "write": "y", "action": "LEFT"},
+            {"read": "n", "to_state": "BAD_STATE_UNMARK_PREV", "write": "n", "action": "LEFT"},
+            {"read": "x", "to_state": "BAD_STATE_UNMARK_PREV", "write": "x", "action": "LEFT"},
             {"read": "<", "to_state": "INIT_ACTION", "write": "<", "action": "RIGHT"},
             {"read": ">", "to_state": "BAD_STATE_UNMARK_PREV", "write": ">", "action": "LEFT"},
             {"read": "#", "to_state": "BAD_STATE_UNMARK_PREV", "write": "#", "action": "LEFT"}
@@ -165,17 +193,29 @@
             {"read": "L", "to_state": "GO_BACK_TO_ACTION", "write": "L", "action": "LEFT"},
             {"read": "#", "to_state": "GO_BACK_TO_ACTION", "write": "#", "action": "LEFT"},
             {"read": ">", "to_state": "GO_BACK_TO_ACTION", "write": ">", "action": "LEFT"},
+            {"read": ".", "to_state": "GO_BACK_TO_ACTION", "write": ".", "action": "LEFT"},
+            {"read": "y", "to_state": "GO_BACK_TO_ACTION", "write": "y", "action": "LEFT"},
+            {"read": "n", "to_state": "GO_BACK_TO_ACTION", "write": "n", "action": "LEFT"},
+            {"read": "x", "to_state": "GO_BACK_TO_ACTION", "write": "x", "action": "LEFT"},
             {"read": "<", "to_state": "INIT_ACTION", "write": "<", "action": "RIGHT"}
         ],
 
         "STATE_FOUND": [
             {"read": "0", "to_state": "GOTO_X_READ_0", "write": "0", "action": "RIGHT"},
-            {"read": "1", "to_state": "GOTO_X_READ_1", "write": "1", "action": "RIGHT"}
+            {"read": "1", "to_state": "GOTO_X_READ_1", "write": "1", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_READ_y", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_READ_n", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_READ_x", "write": "x", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_READ_.", "write": ".", "action": "RIGHT"}
         ],
         "GOTO_X_READ_0": [
             {"read": "q", "to_state": "GOTO_X_READ_0", "write": "q", "action": "RIGHT"},
             {"read": "0", "to_state": "GOTO_X_READ_0", "write": "0", "action": "RIGHT"},
             {"read": "1", "to_state": "GOTO_X_READ_0", "write": "1", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_READ_0", "write": "x", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_READ_0", "write": "n", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_READ_0", "write": "y", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_READ_0", "write": ".", "action": "RIGHT"},
             {"read": "%", "to_state": "GOTO_X_READ_0", "write": "%", "action": "RIGHT"},
             {"read": ">", "to_state": "GOTO_X_READ_0", "write": ">", "action": "RIGHT"},
             {"read": "¬", "to_state": "GOTO_X_READ_0", "write": "¬", "action": "RIGHT"},
@@ -193,6 +233,10 @@
             {"read": "q", "to_state": "GOTO_X_READ_1", "write": "q", "action": "RIGHT"},
             {"read": "0", "to_state": "GOTO_X_READ_1", "write": "0", "action": "RIGHT"},
             {"read": "1", "to_state": "GOTO_X_READ_1", "write": "1", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_READ_1", "write": "x", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_READ_1", "write": "n", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_READ_1", "write": "y", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_READ_1", "write": ".", "action": "RIGHT"},
             {"read": "%", "to_state": "GOTO_X_READ_1", "write": "%", "action": "RIGHT"},
             {"read": ">", "to_state": "GOTO_X_READ_1", "write": ">", "action": "RIGHT"},
             {"read": "¬", "to_state": "GOTO_X_READ_1", "write": "¬", "action": "RIGHT"},
@@ -203,8 +247,87 @@
             {"read": "?", "to_state": "GOTO_X_READ_1", "write": "?", "action": "RIGHT"},
             {"read": "¿", "to_state": "GOTO_X_READ_1", "write": "¿", "action": "RIGHT"},
             {"read": "|", "to_state": "GOTO_X_READ_1", "write": "|", "action": "RIGHT"},
-            {"read": "X", "to_state": "IS_X_1", "write": "X", "action": "RIGHT"}
-            
+            {"read": "X", "to_state": "IS_X_1", "write": "X", "action": "RIGHT"}   
+        ],
+         "GOTO_X_READ_.": [
+            {"read": "q", "to_state": "GOTO_X_READ_.", "write": "q", "action": "RIGHT"},
+            {"read": "0", "to_state": "GOTO_X_READ_.", "write": "0", "action": "RIGHT"},
+            {"read": "1", "to_state": "GOTO_X_READ_.", "write": "1", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_READ_.", "write": "x", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_READ_.", "write": "n", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_READ_.", "write": "y", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_READ_.", "write": ".", "action": "RIGHT"},
+            {"read": "%", "to_state": "GOTO_X_READ_.", "write": "%", "action": "RIGHT"},
+            {"read": ">", "to_state": "GOTO_X_READ_.", "write": ">", "action": "RIGHT"},
+            {"read": "¬", "to_state": "GOTO_X_READ_.", "write": "¬", "action": "RIGHT"},
+            {"read": "#", "to_state": "GOTO_X_READ_.", "write": "#", "action": "RIGHT"},
+            {"read": "R", "to_state": "GOTO_X_READ_.", "write": "R", "action": "RIGHT"},
+            {"read": "L", "to_state": "GOTO_X_READ_.", "write": "L", "action": "RIGHT"},
+            {"read": ",", "to_state": "GOTO_X_READ_.", "write": ",", "action": "RIGHT"},
+            {"read": "?", "to_state": "GOTO_X_READ_.", "write": "?", "action": "RIGHT"},
+            {"read": "¿", "to_state": "GOTO_X_READ_.", "write": "¿", "action": "RIGHT"},
+            {"read": "|", "to_state": "GOTO_X_READ_.", "write": "|", "action": "RIGHT"},
+            {"read": "X", "to_state": "IS_X_.", "write": "X", "action": "RIGHT"}   
+        ],
+        "GOTO_X_READ_n": [
+            {"read": "q", "to_state": "GOTO_X_READ_n", "write": "q", "action": "RIGHT"},
+            {"read": "0", "to_state": "GOTO_X_READ_n", "write": "0", "action": "RIGHT"},
+            {"read": "1", "to_state": "GOTO_X_READ_n", "write": "1", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_READ_n", "write": "x", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_READ_n", "write": "n", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_READ_n", "write": "y", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_READ_n", "write": ".", "action": "RIGHT"},
+            {"read": "%", "to_state": "GOTO_X_READ_n", "write": "%", "action": "RIGHT"},
+            {"read": ">", "to_state": "GOTO_X_READ_n", "write": ">", "action": "RIGHT"},
+            {"read": "¬", "to_state": "GOTO_X_READ_n", "write": "¬", "action": "RIGHT"},
+            {"read": "#", "to_state": "GOTO_X_READ_n", "write": "#", "action": "RIGHT"},
+            {"read": "R", "to_state": "GOTO_X_READ_n", "write": "R", "action": "RIGHT"},
+            {"read": "L", "to_state": "GOTO_X_READ_n", "write": "L", "action": "RIGHT"},
+            {"read": ",", "to_state": "GOTO_X_READ_n", "write": ",", "action": "RIGHT"},
+            {"read": "?", "to_state": "GOTO_X_READ_n", "write": "?", "action": "RIGHT"},
+            {"read": "¿", "to_state": "GOTO_X_READ_n", "write": "¿", "action": "RIGHT"},
+            {"read": "|", "to_state": "GOTO_X_READ_n", "write": "|", "action": "RIGHT"},
+            {"read": "X", "to_state": "IS_X_n", "write": "X", "action": "RIGHT"}   
+        ],
+        "GOTO_X_READ_y": [
+            {"read": "q", "to_state": "GOTO_X_READ_y", "write": "q", "action": "RIGHT"},
+            {"read": "0", "to_state": "GOTO_X_READ_y", "write": "0", "action": "RIGHT"},
+            {"read": "1", "to_state": "GOTO_X_READ_y", "write": "1", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_READ_y", "write": "x", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_READ_y", "write": "n", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_READ_y", "write": "y", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_READ_y", "write": ".", "action": "RIGHT"},
+            {"read": "%", "to_state": "GOTO_X_READ_y", "write": "%", "action": "RIGHT"},
+            {"read": ">", "to_state": "GOTO_X_READ_y", "write": ">", "action": "RIGHT"},
+            {"read": "¬", "to_state": "GOTO_X_READ_y", "write": "¬", "action": "RIGHT"},
+            {"read": "#", "to_state": "GOTO_X_READ_y", "write": "#", "action": "RIGHT"},
+            {"read": "R", "to_state": "GOTO_X_READ_y", "write": "R", "action": "RIGHT"},
+            {"read": "L", "to_state": "GOTO_X_READ_y", "write": "L", "action": "RIGHT"},
+            {"read": ",", "to_state": "GOTO_X_READ_y", "write": ",", "action": "RIGHT"},
+            {"read": "?", "to_state": "GOTO_X_READ_y", "write": "?", "action": "RIGHT"},
+            {"read": "¿", "to_state": "GOTO_X_READ_y", "write": "¿", "action": "RIGHT"},
+            {"read": "|", "to_state": "GOTO_X_READ_y", "write": "|", "action": "RIGHT"},
+            {"read": "X", "to_state": "IS_X_y", "write": "X", "action": "RIGHT"}   
+        ],
+        "GOTO_X_READ_x": [
+            {"read": "q", "to_state": "GOTO_X_READ_x", "write": "q", "action": "RIGHT"},
+            {"read": "0", "to_state": "GOTO_X_READ_x", "write": "0", "action": "RIGHT"},
+            {"read": "1", "to_state": "GOTO_X_READ_x", "write": "1", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_READ_x", "write": "x", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_READ_x", "write": "n", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_READ_x", "write": "y", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_READ_x", "write": ".", "action": "RIGHT"},
+            {"read": "%", "to_state": "GOTO_X_READ_x", "write": "%", "action": "RIGHT"},
+            {"read": ">", "to_state": "GOTO_X_READ_x", "write": ">", "action": "RIGHT"},
+            {"read": "¬", "to_state": "GOTO_X_READ_x", "write": "¬", "action": "RIGHT"},
+            {"read": "#", "to_state": "GOTO_X_READ_x", "write": "#", "action": "RIGHT"},
+            {"read": "R", "to_state": "GOTO_X_READ_x", "write": "R", "action": "RIGHT"},
+            {"read": "L", "to_state": "GOTO_X_READ_x", "write": "L", "action": "RIGHT"},
+            {"read": ",", "to_state": "GOTO_X_READ_x", "write": ",", "action": "RIGHT"},
+            {"read": "?", "to_state": "GOTO_X_READ_x", "write": "?", "action": "RIGHT"},
+            {"read": "¿", "to_state": "GOTO_X_READ_x", "write": "¿", "action": "RIGHT"},
+            {"read": "|", "to_state": "GOTO_X_READ_x", "write": "|", "action": "RIGHT"},
+            {"read": "X", "to_state": "IS_X_x", "write": "X", "action": "RIGHT"}   
         ],
         "IS_X_0": [
             {"read": "0", "to_state": "AFTER_VALIDE_STATE_GOTO_TRANSITION", "write": "0", "action": "LEFT"},
@@ -245,6 +368,10 @@
             {"read": "q", "to_state": "AFTER_VALIDE_STATE_GOTO_TRANSITION", "write": "q", "action": "LEFT"},
             {"read": "0", "to_state": "AFTER_VALIDE_STATE_GOTO_TRANSITION", "write": "0", "action": "LEFT"},
             {"read": "1", "to_state": "AFTER_VALIDE_STATE_GOTO_TRANSITION", "write": "1", "action": "LEFT"},
+            {"read": "x", "to_state": "AFTER_VALIDE_STATE_GOTO_TRANSITION", "write": "x", "action": "LEFT"},
+            {"read": "n", "to_state": "AFTER_VALIDE_STATE_GOTO_TRANSITION", "write": "n", "action": "LEFT"},
+            {"read": "y", "to_state": "AFTER_VALIDE_STATE_GOTO_TRANSITION", "write": "y", "action": "LEFT"},
+            {"read": ".", "to_state": "AFTER_VALIDE_STATE_GOTO_TRANSITION", "write": ".", "action": "LEFT"},
             {"read": "%", "to_state": "GOTO_WRITE_CHAR", "write": "%", "action": "RIGHT"},
             {"read": ",", "to_state": "AFTER_VALIDE_STATE_GOTO_TRANSITION", "write": ",", "action": "LEFT"},
             {"read": "Q", "to_state": "AFTER_VALIDE_STATE_GOTO_TRANSITION", "write": "Q", "action": "LEFT"},
@@ -276,7 +403,11 @@
             {"read": "L", "to_state": "NOT_CORRECT_READ", "write": "L", "action": "LEFT"},
             {"read": ",", "to_state": "NOT_CORRECT_READ", "write": ",", "action": "LEFT"},
             {"read": "|", "to_state": "NOT_CORRECT_READ", "write": "|", "action": "LEFT"},
-            {"read": "X", "to_state": "NOT_CORRECT_READ", "write": "X", "action": "LEFT"}
+            {"read": "X", "to_state": "NOT_CORRECT_READ", "write": "X", "action": "LEFT"},
+            {"read": ".", "to_state": "NOT_CORRECT_READ", "write": ".", "action": "LEFT"},
+            {"read": "y", "to_state": "NOT_CORRECT_READ", "write": "y", "action": "LEFT"},
+            {"read": "x", "to_state": "NOT_CORRECT_READ", "write": "x", "action": "LEFT"},
+            {"read": "n", "to_state": "NOT_CORRECT_READ", "write": "n", "action": "LEFT"}
         ],
         "GOTO_WRITE_CHAR": [
             {"read": "q", "to_state": "GOTO_WRITE_CHAR", "write": "q", "action": "RIGHT"},
@@ -292,11 +423,19 @@
             {"read": "R", "to_state": "GOTO_WRITE_CHAR", "write": "R", "action": "RIGHT"},
             {"read": "L", "to_state": "GOTO_WRITE_CHAR", "write": "L", "action": "RIGHT"},
             {"read": ",", "to_state": "GOTO_WRITE_CHAR", "write": ",", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_WRITE_CHAR", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_WRITE_CHAR", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_WRITE_CHAR", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_WRITE_CHAR", "write": "x", "action": "RIGHT"},
             {"read": "|", "to_state": "GOTO_WRITE_CHAR", "write": "|", "action": "RIGHT"}
         ],
         "SET_WRITE": [
             {"read": "0", "to_state": "GOTO_X_WRITE_0", "write": "0", "action": "RIGHT"},
-            {"read": "1", "to_state": "GOTO_X_WRITE_1", "write": "1", "action": "RIGHT"}
+            {"read": "1", "to_state": "GOTO_X_WRITE_1", "write": "1", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_WRITE_.", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_WRITE_y", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_WRITE_n", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_WRITE_x", "write": "x", "action": "RIGHT"}
         ],
         "GOTO_X_WRITE_0": [
             {"read": "q", "to_state": "GOTO_X_WRITE_0", "write": "q", "action": "RIGHT"},
@@ -312,6 +451,10 @@
             {"read": "|", "to_state": "GOTO_X_WRITE_0", "write": "|", "action": "RIGHT"},
             {"read": "?", "to_state": "GOTO_X_WRITE_0", "write": "?", "action": "RIGHT"},
             {"read": "¿", "to_state": "GOTO_X_WRITE_0", "write": "¿", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_WRITE_0", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_WRITE_0", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_WRITE_0", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_WRITE_0", "write": "x", "action": "RIGHT"},
             {"read": "X", "to_state": "WRITE_0_TAPE", "write": "X", "action": "RIGHT"}
             
         ],
@@ -329,16 +472,147 @@
             {"read": "¿", "to_state": "GOTO_X_WRITE_1", "write": "¿", "action": "RIGHT"},
             {"read": ",", "to_state": "GOTO_X_WRITE_1", "write": ",", "action": "RIGHT"},
             {"read": "|", "to_state": "GOTO_X_WRITE_1", "write": "|", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_WRITE_1", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_WRITE_1", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_WRITE_1", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_WRITE_1", "write": "x", "action": "RIGHT"},
             {"read": "X", "to_state": "WRITE_1_TAPE", "write": "X", "action": "RIGHT"}  
         ],
+        "GOTO_X_WRITE_y": [
+            {"read": "q", "to_state": "GOTO_X_WRITE_y", "write": "q", "action": "RIGHT"},
+            {"read": "0", "to_state": "GOTO_X_WRITE_y", "write": "0", "action": "RIGHT"},
+            {"read": "1", "to_state": "GOTO_X_WRITE_y", "write": "1", "action": "RIGHT"},
+            {"read": "%", "to_state": "GOTO_X_WRITE_y", "write": "%", "action": "RIGHT"},
+            {"read": ">", "to_state": "GOTO_X_WRITE_y", "write": ">", "action": "RIGHT"},
+            {"read": "¬", "to_state": "GOTO_X_WRITE_y", "write": "¬", "action": "RIGHT"},
+            {"read": "#", "to_state": "GOTO_X_WRITE_y", "write": "#", "action": "RIGHT"},
+            {"read": "R", "to_state": "GOTO_X_WRITE_y", "write": "R", "action": "RIGHT"},
+            {"read": "L", "to_state": "GOTO_X_WRITE_y", "write": "L", "action": "RIGHT"},
+            {"read": ",", "to_state": "GOTO_X_WRITE_y", "write": ",", "action": "RIGHT"},
+            {"read": "|", "to_state": "GOTO_X_WRITE_y", "write": "|", "action": "RIGHT"},
+            {"read": "?", "to_state": "GOTO_X_WRITE_y", "write": "?", "action": "RIGHT"},
+            {"read": "¿", "to_state": "GOTO_X_WRITE_y", "write": "¿", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_WRITE_y", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_WRITE_y", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_WRITE_y", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_WRITE_y", "write": "x", "action": "RIGHT"},
+            {"read": "X", "to_state": "WRITE_y_TAPE", "write": "X", "action": "RIGHT"}
+            
+        ],
+        "GOTO_X_WRITE_n": [
+            {"read": "q", "to_state": "GOTO_X_WRITE_n", "write": "q", "action": "RIGHT"},
+            {"read": "0", "to_state": "GOTO_X_WRITE_n", "write": "0", "action": "RIGHT"},
+            {"read": "1", "to_state": "GOTO_X_WRITE_n", "write": "1", "action": "RIGHT"},
+            {"read": "%", "to_state": "GOTO_X_WRITE_n", "write": "%", "action": "RIGHT"},
+            {"read": ">", "to_state": "GOTO_X_WRITE_n", "write": ">", "action": "RIGHT"},
+            {"read": "¬", "to_state": "GOTO_X_WRITE_n", "write": "¬", "action": "RIGHT"},
+            {"read": "#", "to_state": "GOTO_X_WRITE_n", "write": "#", "action": "RIGHT"},
+            {"read": "R", "to_state": "GOTO_X_WRITE_n", "write": "R", "action": "RIGHT"},
+            {"read": "L", "to_state": "GOTO_X_WRITE_n", "write": "L", "action": "RIGHT"},
+            {"read": ",", "to_state": "GOTO_X_WRITE_n", "write": ",", "action": "RIGHT"},
+            {"read": "|", "to_state": "GOTO_X_WRITE_n", "write": "|", "action": "RIGHT"},
+            {"read": "?", "to_state": "GOTO_X_WRITE_n", "write": "?", "action": "RIGHT"},
+            {"read": "¿", "to_state": "GOTO_X_WRITE_n", "write": "¿", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_WRITE_n", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_WRITE_n", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_WRITE_n", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_WRITE_n", "write": "x", "action": "RIGHT"},
+            {"read": "X", "to_state": "WRITE_n_TAPE", "write": "X", "action": "RIGHT"}
+            
+        ],
+        "GOTO_X_WRITE_x": [
+            {"read": "q", "to_state": "GOTO_X_WRITE_x", "write": "q", "action": "RIGHT"},
+            {"read": "0", "to_state": "GOTO_X_WRITE_x", "write": "0", "action": "RIGHT"},
+            {"read": "1", "to_state": "GOTO_X_WRITE_x", "write": "1", "action": "RIGHT"},
+            {"read": "%", "to_state": "GOTO_X_WRITE_x", "write": "%", "action": "RIGHT"},
+            {"read": ">", "to_state": "GOTO_X_WRITE_x", "write": ">", "action": "RIGHT"},
+            {"read": "¬", "to_state": "GOTO_X_WRITE_x", "write": "¬", "action": "RIGHT"},
+            {"read": "#", "to_state": "GOTO_X_WRITE_x", "write": "#", "action": "RIGHT"},
+            {"read": "R", "to_state": "GOTO_X_WRITE_x", "write": "R", "action": "RIGHT"},
+            {"read": "L", "to_state": "GOTO_X_WRITE_x", "write": "L", "action": "RIGHT"},
+            {"read": ",", "to_state": "GOTO_X_WRITE_x", "write": ",", "action": "RIGHT"},
+            {"read": "|", "to_state": "GOTO_X_WRITE_x", "write": "|", "action": "RIGHT"},
+            {"read": "?", "to_state": "GOTO_X_WRITE_x", "write": "?", "action": "RIGHT"},
+            {"read": "¿", "to_state": "GOTO_X_WRITE_x", "write": "¿", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_WRITE_x", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_WRITE_x", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_WRITE_x", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_WRITE_x", "write": "x", "action": "RIGHT"},
+            {"read": "X", "to_state": "WRITE_x_TAPE", "write": "X", "action": "RIGHT"}
+            
+        ],
+        "GOTO_X_WRITE_.": [
+            {"read": "q", "to_state": "GOTO_X_WRITE_.", "write": "q", "action": "RIGHT"},
+            {"read": "0", "to_state": "GOTO_X_WRITE_.", "write": "0", "action": "RIGHT"},
+            {"read": "1", "to_state": "GOTO_X_WRITE_.", "write": "1", "action": "RIGHT"},
+            {"read": "%", "to_state": "GOTO_X_WRITE_.", "write": "%", "action": "RIGHT"},
+            {"read": ">", "to_state": "GOTO_X_WRITE_.", "write": ">", "action": "RIGHT"},
+            {"read": "¬", "to_state": "GOTO_X_WRITE_.", "write": "¬", "action": "RIGHT"},
+            {"read": "#", "to_state": "GOTO_X_WRITE_.", "write": "#", "action": "RIGHT"},
+            {"read": "R", "to_state": "GOTO_X_WRITE_.", "write": "R", "action": "RIGHT"},
+            {"read": "L", "to_state": "GOTO_X_WRITE_.", "write": "L", "action": "RIGHT"},
+            {"read": ",", "to_state": "GOTO_X_WRITE_.", "write": ",", "action": "RIGHT"},
+            {"read": "|", "to_state": "GOTO_X_WRITE_.", "write": "|", "action": "RIGHT"},
+            {"read": "?", "to_state": "GOTO_X_WRITE_.", "write": "?", "action": "RIGHT"},
+            {"read": "¿", "to_state": "GOTO_X_WRITE_.", "write": "¿", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_WRITE_.", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_WRITE_.", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_WRITE_.", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_WRITE_.", "write": "x", "action": "RIGHT"},
+            {"read": "X", "to_state": "WRITE_._TAPE", "write": "X", "action": "RIGHT"}
+            
+        ],
+        
         "WRITE_0_TAPE": [
             {"read": "1", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "0", "action": "LEFT"},
-            {"read": "0", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "0", "action": "LEFT"}
+            {"read": "0", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "0", "action": "LEFT"},
+            {"read": "y", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "0", "action": "LEFT"},
+            {"read": "n", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "0", "action": "LEFT"},
+            {"read": "x", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "0", "action": "LEFT"},
+            {"read": ".", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "0", "action": "LEFT"}
         ]
         ,
         "WRITE_1_TAPE": [
             {"read": "1", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "1", "action": "LEFT"},
-            {"read": "0", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "1", "action": "LEFT"}
+            {"read": "0", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "1", "action": "LEFT"},
+            {"read": "y", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "1", "action": "LEFT"},
+            {"read": "n", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "1", "action": "LEFT"},
+            {"read": "x", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "1", "action": "LEFT"},
+            {"read": ".", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "1", "action": "LEFT"}
+        ],
+        "WRITE_._TAPE": [
+            {"read": "1", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": ".", "action": "LEFT"},
+            {"read": "0", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": ".", "action": "LEFT"},
+            {"read": "y", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": ".", "action": "LEFT"},
+            {"read": "n", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": ".", "action": "LEFT"},
+            {"read": "x", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": ".", "action": "LEFT"},
+            {"read": ".", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": ".", "action": "LEFT"}
+        ]
+        ,
+        "WRITE_y_TAPE": [
+            {"read": "1", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "y", "action": "LEFT"},
+            {"read": "0", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "y", "action": "LEFT"},
+            {"read": "y", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "y", "action": "LEFT"},
+            {"read": "n", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "y", "action": "LEFT"},
+            {"read": "x", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "y", "action": "LEFT"},
+            {"read": ".", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "y", "action": "LEFT"}
+        ],
+        "WRITE_n_TAPE": [
+            {"read": "1", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "n", "action": "LEFT"},
+            {"read": "0", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "n", "action": "LEFT"},
+            {"read": "y", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "n", "action": "LEFT"},
+            {"read": "n", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "n", "action": "LEFT"},
+            {"read": "x", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "n", "action": "LEFT"},
+            {"read": ".", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "n", "action": "LEFT"}
+        ]
+        ,
+        "WRITE_x_TAPE": [
+            {"read": "1", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "x", "action": "LEFT"},
+            {"read": "0", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "x", "action": "LEFT"},
+            {"read": "y", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "x", "action": "LEFT"},
+            {"read": "n", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "x", "action": "LEFT"},
+            {"read": "x", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "x", "action": "LEFT"},
+            {"read": ".", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "x", "action": "LEFT"}
         ],
         "AFTER_WRITE_GOTO_TRANSITION": [
             {"read": "q", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "q", "action": "LEFT"},
@@ -356,7 +630,11 @@
             {"read": "¬", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "¬", "action": "LEFT"},
             {"read": "#", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "#", "action": "LEFT"},
             {"read": "|", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "|", "action": "LEFT"},
-            {"read": "X", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "X", "action": "LEFT"}
+            {"read": "X", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "X", "action": "LEFT"},
+            {"read": "y", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "y", "action": "LEFT"},
+            {"read": "n", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "n", "action": "LEFT"},
+            {"read": "x", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": "x", "action": "LEFT"},
+            {"read": ".", "to_state": "AFTER_WRITE_GOTO_TRANSITION", "write": ".", "action": "LEFT"}
         ]
         ,
         "SEARCH_NEW_STATE": [
@@ -369,6 +647,10 @@
             {"read": "¬", "to_state": "SEARCH_NEW_STATE", "write": "¬", "action": "RIGHT"},
             {"read": "#", "to_state": "SEARCH_NEW_STATE", "write": "#", "action": "RIGHT"},
             {"read": "?", "to_state": "SEARCH_NEW_STATE", "write": "?", "action": "RIGHT"},
+            {"read": "y", "to_state": "SEARCH_NEW_STATE", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "SEARCH_NEW_STATE", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "SEARCH_NEW_STATE", "write": "x", "action": "RIGHT"},
+            {"read": ".", "to_state": "SEARCH_NEW_STATE", "write": ".", "action": "RIGHT"},
             {"read": "¿", "to_state": "GET_CHARACTER_NEW_STATE", "write": "¿", "action": "LEFT"},
             {"read": ",", "to_state": "SEARCH_NEW_STATE", "write": ",", "action": "RIGHT"}
         ],
@@ -396,6 +678,10 @@
             {"read": "¿", "to_state": "GOTO_STATE_WRITE_Q", "write": "¿", "action": "LEFT"},
             {"read": "¬", "to_state": "GOTO_STATE_WRITE_Q", "write": "¬", "action": "LEFT"},
             {"read": "#", "to_state": "GOTO_STATE_WRITE_Q", "write": "#", "action": "LEFT"},
+            {"read": ".", "to_state": "GOTO_STATE_WRITE_Q", "write": ".", "action": "LEFT"},
+            {"read": "y", "to_state": "GOTO_STATE_WRITE_Q", "write": "y", "action": "LEFT"},
+            {"read": "n", "to_state": "GOTO_STATE_WRITE_Q", "write": "n", "action": "LEFT"},
+            {"read": "x", "to_state": "GOTO_STATE_WRITE_Q", "write": "x", "action": "LEFT"},            
             {"read": ">", "to_state": "WRITE_Q_STATE", "write": ">", "action": "LEFT"}
         ],
         "GOTO_STATE_WRITE_0": [
@@ -413,6 +699,10 @@
             {"read": "¿", "to_state": "GOTO_STATE_WRITE_0", "write": "¿", "action": "LEFT"},
             {"read": "¬", "to_state": "GOTO_STATE_WRITE_0", "write": "¬", "action": "LEFT"},
             {"read": "#", "to_state": "GOTO_STATE_WRITE_0", "write": "#", "action": "LEFT"},
+            {"read": ".", "to_state": "GOTO_STATE_WRITE_0", "write": ".", "action": "LEFT"},
+            {"read": "y", "to_state": "GOTO_STATE_WRITE_0", "write": "y", "action": "LEFT"},
+            {"read": "n", "to_state": "GOTO_STATE_WRITE_0", "write": "n", "action": "LEFT"},
+            {"read": "x", "to_state": "GOTO_STATE_WRITE_0", "write": "x", "action": "LEFT"},
             {"read": ">", "to_state": "WRITE_0_STATE", "write": ">", "action": "LEFT"}
         ],
         "GOTO_STATE_WRITE_1": [
@@ -430,7 +720,11 @@
             {"read": "¿", "to_state": "GOTO_STATE_WRITE_1", "write": "¿", "action": "LEFT"},
             {"read": "¬", "to_state": "GOTO_STATE_WRITE_1", "write": "¬", "action": "LEFT"},
             {"read": "#", "to_state": "GOTO_STATE_WRITE_1", "write": "#", "action": "LEFT"},
-            {"read": ">", "to_state": "WRITE_0_STATE", "write": ">", "action": "LEFT"}
+            {"read": ".", "to_state": "GOTO_STATE_WRITE_1", "write": ".", "action": "LEFT"},
+            {"read": "y", "to_state": "GOTO_STATE_WRITE_1", "write": "y", "action": "LEFT"},
+            {"read": "n", "to_state": "GOTO_STATE_WRITE_1", "write": "n", "action": "LEFT"},
+            {"read": "x", "to_state": "GOTO_STATE_WRITE_1", "write": "x", "action": "LEFT"},
+            {"read": ">", "to_state": "WRITE_1_STATE", "write": ">", "action": "LEFT"}
         ],
         "WRITE_Q_STATE": [
             {"read": "Q", "to_state": "GO_BACK_NEW_STATE", "write": "q", "action": "RIGHT"},
@@ -474,7 +768,13 @@
             {"read": "¿", "to_state": "GO_BACK_NEW_STATE", "write": "¿", "action": "RIGHT"},
             {"read": "¬", "to_state": "GO_BACK_NEW_STATE", "write": "¬", "action": "RIGHT"},
             {"read": ">", "to_state": "GO_BACK_NEW_STATE", "write": ">", "action": "RIGHT"},
+            {"read": ".", "to_state": "GO_BACK_NEW_STATE", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GO_BACK_NEW_STATE", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GO_BACK_NEW_STATE", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GO_BACK_NEW_STATE", "write": "x", "action": "RIGHT"},
+            
             {"read": "#", "to_state": "GO_BACK_NEW_STATE", "write": "#", "action": "RIGHT"}
+            
         ],
         "GOTO_TAPE": [
             {"read": "Q", "to_state": "GOTO_TAPE", "write": "Q", "action": "RIGHT"},
@@ -501,6 +801,10 @@
             {"read": "¬", "to_state": "GOTO_X_MOVE_RIGHT", "write": "¬", "action": "RIGHT"},
             {"read": "#", "to_state": "GOTO_X_MOVE_RIGHT", "write": "#", "action": "RIGHT"},
             {"read": "|", "to_state": "GOTO_X_MOVE_RIGHT", "write": "|", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_MOVE_RIGHT", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_MOVE_RIGHT", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_MOVE_RIGHT", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_MOVE_RIGHT", "write": "x", "action": "RIGHT"},
             {"read": "X", "to_state": "MOVEMENT_RIGHT", "write": "X", "action": "RIGHT"}
         ],
         "GOTO_X_MOVE_LEFT": [
@@ -518,6 +822,10 @@
             {"read": "¬", "to_state": "GOTO_X_MOVE_LEFT", "write": "¬", "action": "RIGHT"},
             {"read": "#", "to_state": "GOTO_X_MOVE_LEFT", "write": "#", "action": "RIGHT"},
             {"read": "|", "to_state": "GOTO_X_MOVE_LEFT", "write": "|", "action": "RIGHT"},
+            {"read": ".", "to_state": "GOTO_X_MOVE_LEFT", "write": ".", "action": "RIGHT"},
+            {"read": "y", "to_state": "GOTO_X_MOVE_LEFT", "write": "y", "action": "RIGHT"},
+            {"read": "n", "to_state": "GOTO_X_MOVE_LEFT", "write": "n", "action": "RIGHT"},
+            {"read": "x", "to_state": "GOTO_X_MOVE_LEFT", "write": "x", "action": "RIGHT"},
             {"read": "X", "to_state": "MOVEMENT_LEFT", "write": "X", "action": "LEFT"}
         ],
         "MOVEMENT_RIGHT": [
@@ -525,6 +833,7 @@
             {"read": "0", "to_state": "X_POS_0", "write": "X", "action": "LEFT"},
             {"read": "y", "to_state": "X_POS_y", "write": "X", "action": "LEFT"},
             {"read": "n", "to_state": "X_POS_n", "write": "X", "action": "LEFT"},
+            {"read": "x", "to_state": "X_POS_x", "write": "X", "action": "LEFT"},
             {"read": ".", "to_state": "X_POS_.", "write": "X", "action": "LEFT"}
         ]
         ,"MOVEMENT_LEFT": [
@@ -533,6 +842,7 @@
             {"read": "0", "to_state": "X_POS_0", "write": "X", "action": "RIGHT"},
             {"read": "y", "to_state": "X_POS_y", "write": "X", "action": "RIGHT"},
             {"read": "n", "to_state": "X_POS_n", "write": "X", "action": "RIGHT"},
+            {"read": "x", "to_state": "X_POS_x", "write": "X", "action": "RIGHT"},
             {"read": ".", "to_state": "X_POS_.", "write": "X", "action": "RIGHT"}
         ],
         "X_POS_1": [
@@ -549,6 +859,9 @@
         ],
         "X_POS_n": [
             {"read": "X", "to_state": "RESET", "write": "n", "action": "RIGHT"}
+        ],
+        "X_POS_x": [
+            {"read": "X", "to_state": "RESET", "write": "x", "action": "RIGHT"}
         ],
         "RESET": [
             {"read": "q", "to_state": "RESET", "write": "q", "action": "LEFT"},
@@ -567,6 +880,10 @@
             {"read": "#", "to_state": "RESET", "write": "#", "action": "LEFT"},
             {"read": "X", "to_state": "RESET", "write": "X", "action": "LEFT"},
             {"read": "|", "to_state": "RESET", "write": "|", "action": "LEFT"},
+            {"read": ".", "to_state": "RESET", "write": ".", "action": "LEFT"},
+            {"read": "y", "to_state": "RESET", "write": "y", "action": "LEFT"},
+            {"read": "n", "to_state": "RESET", "write": "n", "action": "LEFT"},
+            {"read": "x", "to_state": "RESET", "write": "x", "action": "LEFT"},
             {"read": ">", "to_state": "RESET_STATE", "write": ">", "action": "RIGHT"}
         ],
         "RESET_STATE": [
