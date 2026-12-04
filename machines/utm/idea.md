@@ -17,9 +17,9 @@ q -> Q
 | #DESCRIPCION | Reglas de transición Inmutable |
 
 %SELECCIONADO,lectura,lectura_tape,Escribir_tape,movimiento
-#ESTADO,lectura_tape¬Escribir_tape,movimiento
+#ESTADO,lectura_tape¬Escribir_tape?NEW_STATE¿movimiento
 
-
+%q00,0¬1?q00¿R#q00,1¬0?q00¿R
 
 | |CINTA... | Cinta simulada | Crece y cambia |
 
