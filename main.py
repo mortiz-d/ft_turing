@@ -127,6 +127,8 @@ def check_transitions(transition: dict, states: dict, alphabet: dict):
 def check_tape(tape, alphabet):
     if tape[-4:] == [".", "t", "x", "t"]: #if tape is a file .txt dont check
         return
+    elif len(tape) == 0:
+        raise ValueError("Error : the tape is empty")
     for char in tape:
         if char not in alphabet:
             raise ValueError("Error : a tape character not in alphabet")

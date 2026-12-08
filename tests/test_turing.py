@@ -64,6 +64,23 @@ def test_transition_validator(filename, expected):
     assert validate_inputs(tape, data) is expected
 
 
+##  TESTER INPUTS_ERRORS  ##
+
+SUBTRACTION_FILE = "./machines/subtraction/subtraction.json"
+
+WRONG_INPUTS = [
+    ("a-1=", False),
+    ("1-1=", True),
+    ("1-t1=", False),
+    ("", False),
+    ("1", True),
+]
+
+@pytest.mark.parametrize("input, expected", WRONG_INPUTS)
+def test_inputs_validator(input, expected):
+    tape, data = process_tape(str(SUBTRACTION_FILE), input)
+    assert validate_inputs(tape, data) is expected
+
 ##  TESTER MAIN  ##
 
 def get_last_line(buffer) -> str:
@@ -72,6 +89,27 @@ def get_last_line(buffer) -> str:
         last_line = line
     return last_line[0 : last_line.find("]", 0) + 1]
 
+
+SUBTRACTION_FILE = "./machines/subtraction/subtraction.json"
+
+SUBTRACTION_INPUTS = [
+    ("11-11=", "[."+O_SEL+"."+C_SEL+"....]"),
+    ("111-11=", "[1."+O_SEL+"."+C_SEL+"....]"),
+    ("11-11=", "[."+O_SEL+"."+C_SEL+"....]"),
+    ("11111-1=", "[1111"+O_SEL+"."+C_SEL+"...]"),
+]
+
+@pytest.mark.parametrize("input, expected", SUBTRACTION_INPUTS)
+def test_subtraction(input, expected):
+    buffer = io.StringIO()
+    with redirect_stdout(buffer):
+        assert main([SUBTRACTION_FILE, input]) == 0
+    
+    result = get_last_line(buffer.getvalue())
+    print("Program input:    [" + input + "]")
+    print("program output:  ", result)
+    print("expected output: ", expected)
+    assert result == expected
 
 ##  TESTER UNARY_ADDTITIONS  ##
 
@@ -98,6 +136,32 @@ def test_unary_additions(input, expected):
     print("expected output: ", expected)
     assert result == expected
 
+
+##  TESTER PALINDROME  ##
+
+PALINDROME_FILE = "./machines/palindrome/unary.json"
+
+PALINDROME_INPUTS = [
+    ("0100", "[XY0Xn"+O_SEL+"."+C_SEL+"]"),
+    ("0110", "[XYYXy"+O_SEL+"."+C_SEL+"]"),
+    ("01010", "[XYXYXy"+O_SEL+"."+C_SEL+"]"),
+    ("01101", "[X1100n"+O_SEL+"."+C_SEL+"]"),
+    ("0101010101010101010", "[XYXYXYXYXYXYXYXYXYXy"+O_SEL+"."+C_SEL+"]"),
+    ("000000000000000000000000000000", "[XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXy"+O_SEL+"."+C_SEL+"]"),
+    ("000000000000000000000000000000010000000000000000000000000", "[XXXXXXXXXXXXXXXXXXXXXXXXXX000000XXXXXXXXXXXXXXXXXXXXXXXXXn"+O_SEL+"."+C_SEL+"]"),
+]
+
+@pytest.mark.parametrize("input, expected", PALINDROME_INPUTS)
+def test_palindrome(input, expected):
+    buffer = io.StringIO()
+    with redirect_stdout(buffer):
+        assert main([PALINDROME_FILE, input]) == 0
+    
+    result = get_last_line(buffer.getvalue())
+    print("Program input:    [" + input + "]")
+    print("program output:  ", result)
+    print("expected output: ", expected)
+    assert result == expected
 
 ##  TESTER LANGUAGE0N1N  ##
 
@@ -151,31 +215,4 @@ def test_language02n(input, expected):
     print("Program input:    [" + input + "]")
     print("Program output:  ", result)
     print("Expected output: ", expected)
-    assert result == expected
-    
-
-##  TESTER PALINDROME  ##
-
-PALINDROME_FILE = "./machines/palindrome/unary.json"
-
-PALINDROME_INPUTS = [
-    ("0100", "[XY0Xn"+O_SEL+"."+C_SEL+"]"),
-    ("0110", "[XYYXy"+O_SEL+"."+C_SEL+"]"),
-    ("01010", "[XYXYXy"+O_SEL+"."+C_SEL+"]"),
-    ("01101", "[X1100n"+O_SEL+"."+C_SEL+"]"),
-    ("0101010101010101010", "[XYXYXYXYXYXYXYXYXYXy"+O_SEL+"."+C_SEL+"]"),
-    ("000000000000000000000000000000", "[XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXy"+O_SEL+"."+C_SEL+"]"),
-    ("000000000000000000000000000000010000000000000000000000000", "[XXXXXXXXXXXXXXXXXXXXXXXXXX000000XXXXXXXXXXXXXXXXXXXXXXXXXn"+O_SEL+"."+C_SEL+"]"),
-]
-
-@pytest.mark.parametrize("input, expected", PALINDROME_INPUTS)
-def test_palindrome(input, expected):
-    buffer = io.StringIO()
-    with redirect_stdout(buffer):
-        assert main([PALINDROME_FILE, input]) == 0
-    
-    result = get_last_line(buffer.getvalue())
-    print("Program input:    [" + input + "]")
-    print("program output:  ", result)
-    print("expected output: ", expected)
     assert result == expected
