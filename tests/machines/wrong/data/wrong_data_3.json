@@ -1,0 +1,26 @@
+{
+    "name" : "unary_add",
+    "alphabet": [ "1", ".", "+", "=" ],
+    "blank" : ".",
+    "states" : [ ],
+    "initial" : "scanright",
+    "finals" : [ "HALT" ],
+    "transitions" : {
+    "scanright": [
+        { "read" : ".", "to_state": "HALT", "write": ".", "action": "RIGHT"},
+        { "read" : "1", "to_state": "scanright", "write": "1", "action": "RIGHT"},
+        { "read" : "+", "to_state": "scanrightsecond", "write": "1", "action": "RIGHT"},
+        { "read" : "=", "to_state": "HALT" , "write": ".", "action": "LEFT" }
+    ],
+    "scanrightsecond": [
+        { "read" : ".", "to_state": "HALT", "write": ".", "action": "RIGHT"},
+        { "read" : "1", "to_state": "scanrightsecond", "write": "1", "action": "RIGHT"},
+        { "read" : "+", "to_state": "HALT", "write": "+", "action": "RIGHT"},
+        { "read" : "=", "to_state": "eraseone" , "write": ".", "action": "LEFT" }
+    ],
+    "eraseone": [
+        { "read" : "1", "to_state": "HALT", "write": ".", "action": "RIGHT"}
+    ]
+    },
+    "_comment": "states empty"
+}

@@ -1,19 +1,181 @@
-from main_funct import process_tape, validate_inputs, main
+from main import process_tape, validate_inputs, main
 import pytest
+from pathlib import Path
+import io
+from contextlib import redirect_stdout
 
-def test_1():
-    tape, data = process_tape("unary.json", "11-1=")
-    validate_inputs(tape,data)
+O_SEL = "\033[31m<\033[0m"
+C_SEL = "\033[31m>\033[0m"
 
-def test_2():
-    tape, data = process_tape("unary_wrong.json", "11-1=")
-    with pytest.raises(ValueError):
-        validate_inputs(tape,data)
+##  TESTER JSON_ERRORS  ##
 
-def test_3():
-    tape, data = process_tape("unary.json", "11-1=")
-    validate_inputs(tape,data)
+JSON_DIR = Path(__file__).resolve().parent / "machines" / "wrong" / "json"
 
-def test_4():
-    assert(main(["unary.json", "11-1="])) == 0
-    assert(main(["unary_wrong.json", "11-1="])) == 1
+JSON_FILES = [
+    ("wrong_json_1.json", None),
+    ("wrong_json_2.json", None),
+    ("wrong_json_3.json", None),
+    ("wrong_json_4.json", None),
+    ("wrong_json_5.json", None),
+]
+
+@pytest.mark.parametrize("filename, expected", JSON_FILES)
+def test_json_validator(filename, expected):
+    tape, data = process_tape(str(JSON_DIR / filename), "11+11=")
+    assert data is expected
+
+
+##  TESTER DATA_ERRORS  ##
+
+DATA_DIR = Path(__file__).resolve().parent / "machines" / "wrong" / "data"
+
+DATA_FILES = [
+    ("wrong_data_1.json", False),
+    ("wrong_data_2.json", False),
+    ("wrong_data_3.json", False),
+    ("wrong_data_4.json", False),
+    ("wrong_data_5.json", False),
+    ("wrong_data_6.json", False)
+]
+
+@pytest.mark.parametrize("filename, expected", DATA_FILES)
+def test_data_validator(filename, expected):
+    tape, data = process_tape(str(DATA_DIR / filename), "11+11=")
+    assert validate_inputs(tape, data) is expected
+
+
+##  TESTER TRANSITION_ERRORS  ##
+
+TRANSITION_DIR = Path(__file__).resolve().parent / "machines" / "wrong" / "transition"
+
+TRANSITION_FILES = [
+    ("wrong_transition_1.json", False),
+    ("wrong_transition_2.json", True),
+    ("wrong_transition_3.json", False),
+    ("wrong_transition_4.json", False),
+    ("wrong_transition_5.json", False),
+    ("wrong_transition_6.json", False),
+    ("wrong_transition_7.json", False),
+]
+
+@pytest.mark.parametrize("filename, expected", TRANSITION_FILES)
+def test_transition_validator(filename, expected):
+    tape, data = process_tape(str(TRANSITION_DIR / filename), "11+11=")
+    assert validate_inputs(tape, data) is expected
+
+
+##  TESTER MAIN  ##
+
+def get_last_line(buffer) -> str:
+    buffer = buffer.splitlines()
+    for line in buffer:
+        last_line = line
+    return last_line[0 : last_line.find("]", 0) + 1]
+
+
+##  TESTER UNARY_ADDTITIONS  ##
+
+ADDITION_FILE = "./machines/additions/unary.json"
+
+ADDITION_INPUTS = [
+    ("11+11=", "[1111."+O_SEL+"."+C_SEL+"]"),
+    ("1+1=", "[11."+O_SEL+"."+C_SEL+"]"),
+    ("111+11=", "[11111."+O_SEL+"."+C_SEL+"]"),
+    ("1+11111=", "[111111."+O_SEL+"."+C_SEL+"]"),
+    ("11111111111111111111111111111111111111111111111111111111111111111+1=", "[111111111111111111111111111111111111111111111111111111111111111111."+O_SEL+"."+C_SEL+"]"),
+    ("11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111+111111111111111111111111111111111111111111111111111111111111111111111111111111=", "[11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111."+O_SEL+"."+C_SEL+"]"),
+]
+
+@pytest.mark.parametrize("input, expected", ADDITION_INPUTS)
+def test_unary_additions(input, expected):
+    buffer = io.StringIO()
+    with redirect_stdout(buffer):
+        assert main([ADDITION_FILE, input]) == 0
+    
+    result = get_last_line(buffer.getvalue())
+    print("Program input:    [" + input + "]")
+    print("program output:  ", result)
+    print("expected output: ", expected)
+    assert result == expected
+
+
+##  TESTER LANGUAGE0N1N  ##
+
+LANGUAGE0N1N_FILE = "./machines/language0n1n/unary.json"
+
+LANGUAGE0N1N_INPUTS = [
+    ("01", "[XYy"+O_SEL+"."+C_SEL+"]"),
+    ("011", "[XY1n"+O_SEL+"."+C_SEL+"]"),
+    ("0011", "[XXYYy"+O_SEL+"."+C_SEL+"]"),
+    ("00001111", "[XXXXYYYYy"+O_SEL+"."+C_SEL+"]"),
+    ("10", "[10n"+O_SEL+"."+C_SEL+"]"),
+    ("0110", "[XY10n"+O_SEL+"."+C_SEL+"]"),
+    ("0000000000000000000011111111111111111111", "[XXXXXXXXXXXXXXXXXXXXYYYYYYYYYYYYYYYYYYYYy"+O_SEL+"."+C_SEL+"]"),
+    ("000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111", "[XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYy"+O_SEL+"."+C_SEL+"]"),
+    ("0000000000000000000000000000000000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111", "[XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY1n"+O_SEL+"."+C_SEL+"]"),
+]
+
+@pytest.mark.parametrize("input, expected", LANGUAGE0N1N_INPUTS)
+def test_language0n1n(input, expected):
+    buffer = io.StringIO()
+    with redirect_stdout(buffer):
+        assert main([LANGUAGE0N1N_FILE, input]) == 0
+    
+    result = get_last_line(buffer.getvalue())
+    print("Program input:    [" + input + "]")
+    print("program output:  ", result)
+    print("expected output: ", expected)
+    assert result == expected
+
+
+##  TESTER LANGUAGE02N  ##
+
+LANGUAGE02N_FILE = "./machines/language02n/unary.json"
+
+LANGUAGE02N_INPUTS = [
+    ("00", "[00y"+O_SEL+"."+C_SEL+"]"),
+    ("000000", "[000000y"+O_SEL+"."+C_SEL+"]"),
+    ("0000000", "[0000000n"+O_SEL+"."+C_SEL+"]"),
+    ("000000000000000000000000", "[000000000000000000000000y"+O_SEL+"."+C_SEL+"]"),
+    ("00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "[00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000n"+O_SEL+"."+C_SEL+"]"),
+    ("000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "[000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000y"+O_SEL+"."+C_SEL+"]"),
+]
+
+@pytest.mark.parametrize("input, expected", LANGUAGE02N_INPUTS)
+def test_language02n(input, expected):
+    buffer = io.StringIO()
+    with redirect_stdout(buffer):
+        assert main([LANGUAGE02N_FILE, input]) == 0
+    
+    result = get_last_line(buffer.getvalue())
+    print("Program input:    [" + input + "]")
+    print("Program output:  ", result)
+    print("Expected output: ", expected)
+    assert result == expected
+    
+
+##  TESTER PALINDROME  ##
+
+PALINDROME_FILE = "./machines/palindrome/unary.json"
+
+PALINDROME_INPUTS = [
+    ("0100", "[XY0Xn"+O_SEL+"."+C_SEL+"]"),
+    ("0110", "[XYYXy"+O_SEL+"."+C_SEL+"]"),
+    ("01010", "[XYXYXy"+O_SEL+"."+C_SEL+"]"),
+    ("01101", "[X1100n"+O_SEL+"."+C_SEL+"]"),
+    ("0101010101010101010", "[XYXYXYXYXYXYXYXYXYXy"+O_SEL+"."+C_SEL+"]"),
+    ("000000000000000000000000000000", "[XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXy"+O_SEL+"."+C_SEL+"]"),
+    ("000000000000000000000000000000010000000000000000000000000", "[XXXXXXXXXXXXXXXXXXXXXXXXXX000000XXXXXXXXXXXXXXXXXXXXXXXXXn"+O_SEL+"."+C_SEL+"]"),
+]
+
+@pytest.mark.parametrize("input, expected", PALINDROME_INPUTS)
+def test_palindrome(input, expected):
+    buffer = io.StringIO()
+    with redirect_stdout(buffer):
+        assert main([PALINDROME_FILE, input]) == 0
+    
+    result = get_last_line(buffer.getvalue())
+    print("Program input:    [" + input + "]")
+    print("program output:  ", result)
+    print("expected output: ", expected)
+    assert result == expected

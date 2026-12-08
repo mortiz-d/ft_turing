@@ -1,0 +1,10 @@
+{
+    "name" : "unary_add",
+    "alphabet": [ "1", ".", "+", "=" ],
+    "blank" : ".",
+    "states" : [ "scanright", "scanrightsecond", "eraseone", "HALT" ],
+    "initial" : "scanright",
+    "finals" : [ "HALT" ],
+    "transitions" : {
+    "scanright": [
+        { "read" : ".", "to_state": "HALT", "write": ".", "action": "RIGHT"},
