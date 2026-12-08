@@ -84,7 +84,71 @@ def show_step(result,operation):
 def show_blocked_step(result):
     print("Error detected: Machine Blocked in this step: ", end="")
     show_tape(result.tape, result.position)
-    print("\n")
+    print("") # this print a \n
+
+#----------------Validators----------------------
+
+def check_Value(values):
+    for value in values:
+        if value is None:
+            raise ValueError("Error : input file data")
+
+def check_data (data):
+    if data.alphabet is None or data.alphabet == "" or len(data.alphabet) == 0:
+        raise ValueError("Error : data.alphabet is None or empty")
+    elif data.states is None or data.states == "" or len(data.states) == 0:
+        raise ValueError("Error : data.states is None or empty")
+    elif data.blank not in data.alphabet:
+        raise ValueError("Error : data.blank not in alphabet")
+    elif data.curr_state not in data.states:
+        raise ValueError("Error : data.initial not in states")
+    elif len(data.finals) == 0:
+        raise ValueError("Error : data.finals are empty")
+    elif len(data.transitions) == 0:
+        raise ValueError("Error : data.transitions are empty")
+    for final in data.finals:
+        if final is None or final == "":
+             raise ValueError("Error : data.finals value is None")
+        elif final not in data.states:
+            raise ValueError("Error : data.finals not in states")
+
+def check_transitions(transition: dict, states: dict, alphabet: dict):
+    if transition.state not in states:  # transition not in states
+        raise ValueError("Error : transition not in states")
+    elif transition.new_state not in states: # transition.to_state not in states
+        raise ValueError("Error : transition.to_state not in states")
+    elif transition.symbol not in alphabet:
+        raise ValueError("Error : transition.read not in alphabet")
+    elif transition.write not in alphabet:
+        raise ValueError("Error : transition.write not in alphabet")
+    elif transition.movement_str != "RIGHT" and transition.movement_str != "LEFT":
+        raise ValueError("Error : transition.action not is RIGHT OR LEFT")
+
+def check_tape(tape, alphabet):
+    if tape[-4:] == [".", "t", "x", "t"]: #if tape is a file .txt dont check
+        return
+    for char in tape:
+        if char not in alphabet:
+            raise ValueError("Error : a tape character not in alphabet")
+
+def validate_inputs(tape, data) -> bool:
+    if tape is None or data is None:
+        return False
+    try:
+        check_Value([data,data.name,data.curr_state,data.blank,data.transitions,
+                     data.finals,data.states,data.alphabet])
+        if data.validate is True:
+            check_data(data)
+            check_tape(tape, data.alphabet)
+        for transition in data.transitions:
+            check_Value([transition.state,transition.symbol,transition.new_state,
+                         transition.write,transition.movement])
+            if data.validate is True:
+                check_transitions(transition, data.states, data.alphabet)
+    except ValueError as error:
+        print(error)
+        return False
+    return True
 
 #--------------------------------------
 
@@ -175,68 +239,6 @@ def check_tape_boundraries(result,blank):
                     position=0,
                     valid=result.valid)
     return result
-
-def check_Value(values):
-    for value in values:
-        if value is None:
-            raise ValueError("Error : input file data")
-
-def check_data (data):
-    if data.alphabet is None or data.alphabet == "" or len(data.alphabet) == 0:
-        raise ValueError("Error : data.alphabet is None or empty")
-    elif data.states is None or data.states == "" or len(data.states) == 0:
-        raise ValueError("Error : data.states is None or empty")
-    elif data.blank not in data.alphabet:
-        raise ValueError("Error : data.blank not in alphabet")
-    elif data.curr_state not in data.states:
-        raise ValueError("Error : data.initial not in states")
-    elif len(data.finals) == 0:
-        raise ValueError("Error : data.finals are empty")
-    elif len(data.transitions) == 0:
-        raise ValueError("Error : data.transitions are empty")
-    for final in data.finals:
-        if final is None or final == "":
-             raise ValueError("Error : data.finals value is None")
-        elif final not in data.states:
-            raise ValueError("Error : data.finals not in states")
-
-def check_transitions(transition: dict, states: dict, alphabet: dict):
-    if transition.state not in states:  # transition not in states
-        raise ValueError("Error : transition not in states")
-    elif transition.new_state not in states: # transition.to_state not in states
-        raise ValueError("Error : transition.to_state not in states")
-    elif transition.symbol not in alphabet:
-        raise ValueError("Error : transition.read not in alphabet")
-    elif transition.write not in alphabet:
-        raise ValueError("Error : transition.write not in alphabet")
-    elif transition.movement_str != "RIGHT" and transition.movement_str != "LEFT":
-        raise ValueError("Error : transition.action not is RIGHT OR LEFT")
-
-def check_tape(tape, alphabet):
-    if tape[-4:] == [".", "t", "x", "t"]: #if tape is a file .txt dont check
-        return
-    for char in tape:
-        if char not in alphabet:
-            raise ValueError("Error : a tape character not in alphabet")
-
-def validate_inputs(tape, data) -> bool:
-    if tape is None or data is None:
-        return False
-    try:
-        check_Value([data,data.name,data.curr_state,data.blank,data.transitions,
-                     data.finals,data.states,data.alphabet])
-        if data.validate is True:
-            check_data(data)
-            check_tape(tape, data.alphabet)
-        for transition in data.transitions:
-            check_Value([transition.state,transition.symbol,transition.new_state,
-                         transition.write,transition.movement])
-            if data.validate is True:
-                check_transitions(transition, data.states, data.alphabet)
-    except ValueError as error:
-        print(error)
-        return False
-    return True
 
 def main(argv=None):
 
