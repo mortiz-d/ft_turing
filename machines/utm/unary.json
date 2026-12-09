@@ -408,7 +408,7 @@
             {"read": "n", "to_state": "NOT_CORRECT_READ", "write": "n", "action": "LEFT"},
             {"read": "z", "to_state": "NOT_CORRECT_READ", "write": "z", "action": "LEFT"},
             {"read": "x", "to_state": "NOT_CORRECT_READ", "write": "x", "action": "LEFT"},
-            {"read": "w", "to_state": "NOT_CORRECT_READ", "write": "x", "action": "LEFT"},
+            {"read": "w", "to_state": "NOT_CORRECT_READ", "write": "w", "action": "LEFT"},
             {"read": ".", "to_state": "NOT_CORRECT_READ", "write": ".", "action": "LEFT"}
         ],
         "IS_X_1": [
@@ -418,7 +418,7 @@
             {"read": "n", "to_state": "NOT_CORRECT_READ", "write": "n", "action": "LEFT"},
             {"read": "z", "to_state": "NOT_CORRECT_READ", "write": "z", "action": "LEFT"},
             {"read": "x", "to_state": "NOT_CORRECT_READ", "write": "x", "action": "LEFT"},
-            {"read": "w", "to_state": "NOT_CORRECT_READ", "write": "x", "action": "LEFT"},
+            {"read": "w", "to_state": "NOT_CORRECT_READ", "write": "w", "action": "LEFT"},
             {"read": ".", "to_state": "NOT_CORRECT_READ", "write": ".", "action": "LEFT"}
         ],
         "IS_X_n": [
@@ -428,7 +428,7 @@
             {"read": "z", "to_state": "NOT_CORRECT_READ", "write": "z", "action": "LEFT"},
             {"read": "x", "to_state": "NOT_CORRECT_READ", "write": "x", "action": "LEFT"},
             {"read": "y", "to_state": "NOT_CORRECT_READ", "write": "y", "action": "LEFT"},
-            {"read": "w", "to_state": "NOT_CORRECT_READ", "write": "x", "action": "LEFT"},
+            {"read": "w", "to_state": "NOT_CORRECT_READ", "write": "w", "action": "LEFT"},
             {"read": ".", "to_state": "NOT_CORRECT_READ", "write": ".", "action": "LEFT"}
         ],
         "IS_X_y": [
@@ -438,7 +438,7 @@
             {"read": "z", "to_state": "NOT_CORRECT_READ", "write": "z", "action": "LEFT"},
             {"read": "x", "to_state": "NOT_CORRECT_READ", "write": "x", "action": "LEFT"},
             {"read": "n", "to_state": "NOT_CORRECT_READ", "write": "n", "action": "LEFT"},
-            {"read": "w", "to_state": "NOT_CORRECT_READ", "write": "x", "action": "LEFT"},
+            {"read": "w", "to_state": "NOT_CORRECT_READ", "write": "w", "action": "LEFT"},
             {"read": ".", "to_state": "NOT_CORRECT_READ", "write": ".", "action": "LEFT"}
         ],
         "IS_X_.": [
@@ -448,7 +448,7 @@
             {"read": "x", "to_state": "NOT_CORRECT_READ", "write": "x", "action": "LEFT"},
             {"read": "y", "to_state": "NOT_CORRECT_READ", "write": "y", "action": "LEFT"},
             {"read": "z", "to_state": "NOT_CORRECT_READ", "write": "z", "action": "LEFT"},
-            {"read": "w", "to_state": "NOT_CORRECT_READ", "write": "x", "action": "LEFT"},
+            {"read": "w", "to_state": "NOT_CORRECT_READ", "write": "w", "action": "LEFT"},
             {"read": "n", "to_state": "NOT_CORRECT_READ", "write": "n", "action": "LEFT"}
         ],
         "IS_X_x": [
@@ -458,7 +458,7 @@
             {"read": "1", "to_state": "NOT_CORRECT_READ", "write": "1", "action": "LEFT"},
             {"read": "z", "to_state": "NOT_CORRECT_READ", "write": "z", "action": "LEFT"},
             {"read": "y", "to_state": "NOT_CORRECT_READ", "write": "y", "action": "LEFT"},
-            {"read": "w", "to_state": "NOT_CORRECT_READ", "write": "x", "action": "LEFT"},
+            {"read": "w", "to_state": "NOT_CORRECT_READ", "write": "w", "action": "LEFT"},
             {"read": "n", "to_state": "NOT_CORRECT_READ", "write": "n", "action": "LEFT"}
         ],
         "IS_X_z": [
@@ -468,11 +468,11 @@
             {"read": "0", "to_state": "NOT_CORRECT_READ", "write": "0", "action": "LEFT"},
             {"read": "y", "to_state": "NOT_CORRECT_READ", "write": "y", "action": "LEFT"},
             {"read": "x", "to_state": "NOT_CORRECT_READ", "write": "x", "action": "LEFT"},
-            {"read": "w", "to_state": "NOT_CORRECT_READ", "write": "x", "action": "LEFT"},
+            {"read": "w", "to_state": "NOT_CORRECT_READ", "write": "w", "action": "LEFT"},
             {"read": "n", "to_state": "NOT_CORRECT_READ", "write": "n", "action": "LEFT"}
         ],
         "IS_X_w": [
-            {"read": "w", "to_state": "AFTER_VALIDE_STATE_GOTO_TRANSITION", "write": "x", "action": "LEFT"},
+            {"read": "w", "to_state": "AFTER_VALIDE_STATE_GOTO_TRANSITION", "write": "w", "action": "LEFT"},
             {"read": "z", "to_state": "NOT_CORRECT_READ", "write": "z", "action": "LEFT"},
             {"read": ".", "to_state": "NOT_CORRECT_READ", "write": ".", "action": "LEFT"},
             {"read": "0", "to_state": "NOT_CORRECT_READ", "write": "0", "action": "LEFT"},

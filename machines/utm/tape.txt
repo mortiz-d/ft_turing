@@ -4,8 +4,6 @@ Prototipo de transiciones
 
 <q00>%q00,0¬1?q00¿R#q00,1¬0?q00¿R|X001100........
 
-
-
 python3 main.py ./machines/utm/unary.json "<q00>%q00,0¬y?q00¿R|X001100........"
 
 python3 main.py ./machines/utm/unary.json "<q00>%q00,0¬y?q00¿R|X001100........"
@@ -19,60 +17,7 @@ python3 main.py ./machines/utm/unary.json "<q00>%q00,0¬y?q01¿R#q01,0¬y?q00¿R
 <q00>%q00,.¬y?q11¿R#q00,0¬0?q01¿R#q01,.¬n?q11¿R#q01,0¬0?q00¿R|X000.
 
 //LANGUAGE0n1n
-<q000>#q000,.¬y?q100¿R#q000,1¬1?q011¿R#q000,0¬z?q001¿R#q000,z¬z?q000¿R#q000,w¬w?q000¿R#q001,.¬.?q011¿L#q001,1¬w?q010¿L#q001,0¬0?q001¿R#q001,z¬z?q100¿R#q001,w¬w?q001¿R#q010,.¬.?q100¿R#q010,1¬w?q100¿L#q010,0¬0?q010¿L#q010,z¬X?q000¿R#q010,w¬Y?q010¿L#q011,.¬n?q100¿R#q011,1¬1?q011¿R#q011,0¬0?q011¿R#q011,z¬z?q011¿R#q011,w¬w?q011¿R|X000111
-
-. .
-1 1
-0 0
-X z
-Y w
-y y
-n n
-#,¬?¿
-
 <q000>%q000,.¬y?q100¿R#q000,1¬1?q011¿R#q000,0¬z?q001¿R#q000,z¬z?q000¿R#q000,w¬w?q000¿R#q001,.¬.?q011¿L#q001,1¬w?q010¿L#q001,0¬0?q001¿R#q001,z¬z?q100¿R#q001,w¬w?q001¿R#q010,.¬.?q100¿R#q010,1¬w?q100¿L#q010,0¬0?q010¿L#q010,z¬z?q000¿R#q010,w¬w?q010¿L#q011,.¬n?q100¿R#q011,1¬1?q011¿R#q011,0¬0?q011¿R#q011,z¬z?q011¿R#q011,w¬w?q011¿R|X000111
 
-#q000,.¬y?q100¿R#q000,1¬1?q011¿R#q000,0¬z?q001¿R#q000,z¬z?q000¿R#q000,w¬w?q000¿R
-#q001,.¬.?q011¿L#q001,1¬w?q010¿L#q001,0¬0?q001¿R#q001,z¬z?q100¿R#q001,w¬w?q001¿R
-#q010,.¬.?q100¿R#q010,1¬w?q100¿L#q010,0¬0?q010¿L#q010,z¬z?q000¿R#q010,w¬Y?q010¿L
-#q011,.¬n?q100¿R#q011,1¬1?q011¿R#q011,0¬0?q011¿R#q011,z¬z?q011¿R#q011,w¬w?q011¿R
-
-
-#q000,.¬y?q100¿R
-#q000,1¬1?q011¿R
-#q000,0¬z?q001¿R
-#q000,z¬z?q000¿R
-#q000,w¬w?q000¿R
-
-
-#q001,.¬.?q011¿L
-#q001,1¬w?q010¿L
-#q001,0¬0?q001¿R
-#q001,z¬z?q100¿R
-#q001,w¬w?q001¿R
-
-#q010,.¬.?q100¿R
-#q010,1¬w?q100¿L
-#q010,0¬0?q010¿L
-#q010,z¬z?q000¿R
-#q010,w¬w?q010¿L
-
-#q011,.¬n?q100¿R
-#q011,1¬1?q011¿R
-#q011,0¬0?q011¿R
-#q011,z¬z?q011¿R
-#q011,w¬w?q011¿R
-
-1 "initcheck": [
-    ],
-  2  "check": [
-    ],
- 3   "return": [
-    ],
- 4   "fail": [
-        { "read" : ".", "to_state": "HALT", "write": "n", "action": "RIGHT"},
-        { "read" : "1", "to_state": "fail", "write": "1", "action": "RIGHT"},
-        { "read" : "0", "to_state": "fail", "write": "0", "action": "RIGHT"},
-        { "read" : "X", "to_state": "fail" , "write": "X", "action": "RIGHT" },
-        { "read" : "Y", "to_state": "fail" , "write": "Y", "action": "RIGHT" }
-    ]
+//palindrome
+<q000>%q000,.¬y?q111¿R#q000,1¬w?q001¿R#q000,0¬z?q010¿R#q000,z¬z?q000¿R#q000,w¬w?q000¿R#q001,z¬z?q011¿L#q001,w¬w?q011¿L#q001,.¬.?q011¿L#q001,1¬1?q001¿R#q001,0¬0?q001¿R#q010,z¬z?q100¿L#q010,w¬w?q100¿L#q010,.¬.?q100¿L#q010,1¬1?q010¿R#q010,0¬0?q010¿R#q011,z¬z?q000¿L#q011,w¬w?q000¿L#q011,.¬.?q111¿L#q011,1¬1?q101¿L#q011,0¬0?q110¿R#q100,w¬w?q000¿L#q100,z¬z?q000¿L#q100,.¬.?q111¿L#q100,1¬0?q110¿R#q100,0¬z?q101¿L#q101,w¬w?q000¿R#q101,z¬z?q000¿R#q101,.¬.?q111¿R#q101,1¬1?q101¿L#q101,0¬0?q101¿L#q110,w¬w?q110¿R#q110,z¬z?q110¿R#q110,.¬n?q111¿R#q110,1¬1?q110¿R#q110,0¬0?q110¿R|X000.
