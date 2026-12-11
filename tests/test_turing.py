@@ -239,3 +239,26 @@ def test_language02n(input, expected):
     print("Program output:  ", result)
     print("Expected output: ", expected)
     assert result == expected
+
+##  TESTER UTM  ##
+
+UTM_FILE = "machines/utm/unary.json"
+
+UTM_INPUTS = [
+    ("<q00>%q00,0¬y?q00¿R|X001100........", False),
+    ("<q00>%q00,0¬y?q01¿R#q01,0¬n?q00¿R|X000000........", False),
+    ("<q00>%q00,.¬.?q11¿R#q00,1¬1?q00¿R#q00,n¬1?q01¿R#q00,y¬.?q11¿R#q01,.¬.?q11¿R#q01,1¬1?q01¿R#q01,n¬n?q11¿R#q01,y¬.?q10¿L#q10,1¬.?q11¿R|X111n11y........", False),
+    ("<q000>%q000,.¬y?q100¿R#q000,1¬1?q011¿R#q000,0¬z?q001¿R#q000,z¬z?q000¿R#q000,w¬w?q000¿R#q001,.¬.?q011¿L#q001,1¬w?q010¿L#q001,0¬0?q001¿R#q001,z¬z?q100¿R#q001,w¬w?q001¿R#q010,.¬.?q100¿R#q010,1¬w?q100¿L#q010,0¬0?q010¿L#q010,z¬z?q000¿R#q010,w¬w?q010¿L#q011,.¬n?q100¿R#q011,1¬1?q011¿R#q011,0¬0?q011¿R#q011,z¬z?q011¿R#q011,w¬w?q011¿R|X000111", False),
+]
+
+@pytest.mark.parametrize("input, expected", UTM_INPUTS)
+def test_utm(input, expected):
+    buffer = io.StringIO()
+    with redirect_stdout(buffer):
+        assert main([UTM_FILE, input]) == expected
+    
+    buffer = buffer.getvalue().splitlines()
+    for line in buffer:
+        result = line
+    print("Program input:    [" + input + "]")
+    print("Program output:  ", result)

@@ -14,6 +14,15 @@ q -> Q
 8 -> (
 9 -> )
 
+ALFABETO
+0
+1
+y
+n
+x
+z
+.
+
 | #DESCRIPCION | Reglas de transición Inmutable |
 
 %SELECCIONADO,lectura,lectura_tape,Escribir_tape,movimiento

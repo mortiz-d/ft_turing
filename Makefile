@@ -51,27 +51,20 @@ RESET = "\033[1;0m"
 
 # RESOURCES #
 SRCS =	\
-		srcs/get_next_line.ml\
-		srcs/prueba.ml 
+		./main.py
 
 # FLAGS #
-OBJS_DIR = objetos
-OBJS = $(SRCS:srcs/%.ml=$(OBJS_DIR)/%.mli)
-
 NAME = ft_nm
 
-LIBFT_A = libft/libft.a
-
 # COMPILING
-CC = ocamlc
+CC = python3
 
 CFLAGS = 
 
 # Instructions #
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	@make -C ./libft
+$(NAME):
 	$(CC) $(CFLAGS) -o $(NAME) $(OBJS)
 	export LC_COLLATE=C
 	$(BLUE) NM set Up $(RESET)
