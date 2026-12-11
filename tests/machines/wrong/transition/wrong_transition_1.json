@@ -1,0 +1,12 @@
+{
+    "name" : "unary_add",
+    "alphabet": [ "1", ".", "+", "=" ],
+    "blank" : ".",
+    "states" : [ "scanright", "scanrightsecond", "eraseone", "HALT" ],
+    "initial" : "scanright",
+    "finals" : [ "HALT" ],
+    "transitions" : {
+    
+    },
+    "_comment": "not transitions, error in validate_inputs"
+}

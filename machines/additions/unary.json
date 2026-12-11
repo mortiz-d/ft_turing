@@ -2,7 +2,7 @@
     "name" : "unary_add",
     "alphabet": [ "1", ".", "+", "=" ],
     "blank" : ".",
-    "states" : [ "scanright", "eraseone", "HALT" ],
+    "states" : [ "scanright", "scanrightsecond", "eraseone", "HALT" ],
     "initial" : "scanright",
     "finals" : [ "HALT" ],
     "transitions" : {
