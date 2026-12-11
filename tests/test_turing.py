@@ -63,7 +63,6 @@ def test_transition_validator(filename, expected):
     tape, data = process_tape(str(TRANSITION_DIR / filename), "11+11=")
     assert validate_inputs(tape, data) is expected
 
-
 ##  TESTER INPUTS_ERRORS  ##
 
 SUBTRACTION_FILE = "./machines/subtraction/subtraction.json"
@@ -74,6 +73,7 @@ WRONG_INPUTS = [
     ("1-t1=", False),
     ("", False),
     ("1", True),
+    ("1--1=", True)
 ]
 
 @pytest.mark.parametrize("input, expected", WRONG_INPUTS)
@@ -81,13 +81,36 @@ def test_inputs_validator(input, expected):
     tape, data = process_tape(str(SUBTRACTION_FILE), input)
     assert validate_inputs(tape, data) is expected
 
+##  TESTER BLOCKED  ##
+
+SUBTRACTION_FILE = "./machines/subtraction/subtraction.json"
+
+SUBTRACTION_INPUTS = [
+    ("11--11=", False),
+    ("11.=", False),
+    ("=11-1.=", False),
+
+]
+
+@pytest.mark.parametrize("input, expected", SUBTRACTION_INPUTS)
+def test_blocked_machine(input, expected):
+    buffer = io.StringIO()
+    with redirect_stdout(buffer):
+        assert main([SUBTRACTION_FILE, input]) == expected
+    
+    buffer = buffer.getvalue().splitlines()
+    for line in buffer:
+        result = line
+    print("Program input:    [" + input + "]")
+    print("program output:  ", result)
+
 ##  TESTER MAIN  ##
 
 def get_last_line(buffer) -> str:
     buffer = buffer.splitlines()
     for line in buffer:
         last_line = line
-    return last_line[0 : last_line.find("]", 0) + 1]
+    return last_line[last_line.find("[", 0) : last_line.find("]", 0) + 1]
 
 
 SUBTRACTION_FILE = "./machines/subtraction/subtraction.json"

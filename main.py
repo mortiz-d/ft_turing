@@ -4,6 +4,17 @@ import json
 import argparse
 import pathlib
 
+ERROR_MSG = """usage: ft_turing [-h] jsonfile input
+
+positional arguments:
+    jsonfile    json description of the machine
+
+    input   input of the machine
+
+optional arguments:
+    -h, --help  show this help message and exit
+"""
+
 movements = {
     'RIGHT': 1,
     'LEFT': -1
@@ -93,35 +104,35 @@ def check_Value(values):
         if value is None:
             raise ValueError("Error : input file data")
 
+def check_value_in_dict(value, dictionary, value_name, dictionary_name):
+    if value == "":
+        raise ValueError(f"Error : {value_name} value is None")
+    elif value not in dictionary:
+        raise ValueError(f"Error : {value_name} not in {dictionary_name}")
+
 def check_data (data):
     if data.alphabet is None or data.alphabet == "" or len(data.alphabet) == 0:
         raise ValueError("Error : data.alphabet is None or empty")
     elif data.states is None or data.states == "" or len(data.states) == 0:
         raise ValueError("Error : data.states is None or empty")
-    elif data.blank not in data.alphabet:
-        raise ValueError("Error : data.blank not in alphabet")
-    elif data.curr_state not in data.states:
-        raise ValueError("Error : data.initial not in states")
     elif len(data.finals) == 0:
-        raise ValueError("Error : data.finals are empty")
+            raise ValueError("Error : data.finals are empty")
     elif len(data.transitions) == 0:
-        raise ValueError("Error : data.transitions are empty")
+            raise ValueError("Error : data.transitions are empty")
+    
+    check_value_in_dict(data.blank, data.alphabet, "data.blank", "data.alphabet")
+    check_value_in_dict(data.curr_state, data.states, "data.initial", "data.states")
+
     for final in data.finals:
-        if final is None or final == "":
-             raise ValueError("Error : data.finals value is None")
-        elif final not in data.states:
-            raise ValueError("Error : data.finals not in states")
+        check_value_in_dict(final, data.states, "data.finals", "data.states")
 
 def check_transitions(transition: dict, states: dict, alphabet: dict):
-    if transition.state not in states:  # transition not in states
-        raise ValueError("Error : transition not in states")
-    elif transition.new_state not in states: # transition.to_state not in states
-        raise ValueError("Error : transition.to_state not in states")
-    elif transition.symbol not in alphabet:
-        raise ValueError("Error : transition.read not in alphabet")
-    elif transition.write not in alphabet:
-        raise ValueError("Error : transition.write not in alphabet")
-    elif transition.movement_str != "RIGHT" and transition.movement_str != "LEFT":
+    check_value_in_dict(transition.state, states, "transition", "data.states")
+    check_value_in_dict(transition.new_state, states, "transition.to_state", "data.states")
+    check_value_in_dict(transition.symbol, alphabet, "transition.read", "data.alphabet")
+    check_value_in_dict(transition.write, alphabet, "transition.write", "data.alphabet")
+    
+    if transition.movement_str != "RIGHT" and transition.movement_str != "LEFT":
         raise ValueError("Error : transition.action not is RIGHT OR LEFT")
 
 def check_tape(tape, alphabet):
@@ -130,8 +141,7 @@ def check_tape(tape, alphabet):
     elif len(tape) == 0:
         raise ValueError("Error : the tape is empty")
     for char in tape:
-        if char not in alphabet:
-            raise ValueError("Error : a tape character not in alphabet")
+        check_value_in_dict(char, alphabet, "a tape character", "data.alphabet")
 
 def validate_inputs(tape, data) -> bool:
     if tape is None or data is None:
@@ -192,7 +202,8 @@ def parse_transitions(transitions):
                 write=t.get("write"),
                 movement_str=t.get("action"),
                 #if transition.action is not right or left we force "right" and will catch the error in check_transitions()
-                movement=movements[t.get("action") if t.get("action") == "RIGHT" or t.get("action") == "LEFT" else "RIGHT"]
+                movement=movements[t.get("action") if t.get("action") == "RIGHT"
+                                    or t.get("action") == "LEFT" else "RIGHT"]
                 #movement=movements[t.get("action")]
             ))
 
@@ -243,6 +254,9 @@ def check_tape_boundraries(result,blank):
     return result
 
 def main(argv=None):
+    if len(argv) != 2:
+        print(ERROR_MSG)
+        return 1
 
     args = process_arguments(argv)
     tape, data = process_tape(args.jsonfile, args.input)
